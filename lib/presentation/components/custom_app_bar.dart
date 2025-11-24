@@ -1,16 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:watch_me/ai/chat_screen.dart';
+import 'package:watch_me/ai/open_ai_service_provider.dart';
+import 'package:watch_me/ai/service.dart';
 import 'package:watch_me/presentation/configurations/theme/theme_provider.dart';
 
 class CustomAppBar extends ConsumerWidget implements PreferredSizeWidget {
   final String title;
   final bool showThemeIcon;
   final bool isShowSearch;
+  final OpenAIService? openAIService;
 
   const CustomAppBar({
     super.key,
     required this.title,
+    this.openAIService,
     this.showThemeIcon = false,
     this.isShowSearch = false,
   });
@@ -25,6 +30,19 @@ class CustomAppBar extends ConsumerWidget implements PreferredSizeWidget {
       backgroundColor: theme.appBarTheme.backgroundColor,
       iconTheme: theme.appBarTheme.iconTheme,
       actions: [
+        IconButton(
+          icon: Icon(Icons.smart_toy_outlined, color: theme.appBarTheme.iconTheme?.color),
+          tooltip: "ChatGPT Assistant",
+          onPressed: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => ChatScreen(openAIService: ref.read(openAIServiceProvider)),
+              ),
+            );
+          },
+        ),
+
         if (isShowSearch)
           IconButton(
             icon: Icon(Icons.search, color: theme.appBarTheme.iconTheme?.color),
@@ -32,6 +50,7 @@ class CustomAppBar extends ConsumerWidget implements PreferredSizeWidget {
               context.push('/search');
             },
           ),
+
         if (showThemeIcon)
           IconButton(
             icon: Icon(

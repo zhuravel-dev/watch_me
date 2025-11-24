@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:watch_me/ai/open_ai_service_provider.dart';
 import 'package:watch_me/presentation/components/movie_list.dart';
 import 'package:watch_me/presentation/components/custom_app_bar.dart';
 import 'package:watch_me/presentation/data_providers/favoritesProvider.dart';
@@ -16,7 +17,7 @@ class MainScreen extends ConsumerWidget {
     return DefaultTabController(
       length: 2,
       child: Scaffold(
-        appBar: CustomAppBar(title: 'Movies', showThemeIcon: true, isShowSearch: true),
+        appBar: CustomAppBar(title: 'Movies', showThemeIcon: true, isShowSearch: true, openAIService: ref.watch(openAIServiceProvider),),
         body: Column(
           children: [
             TabBar(
